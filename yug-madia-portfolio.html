@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yug Madia — Product Designer</title>
+<meta name="description" content="Yug Madia is a Product Designer &amp; UI/UX specialist based in Ahmedabad, India.">
+<link rel="preconnect" href="https://mir-s3-cdn-cf.behance.net">
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --card:#131315;
+    --card-2:#1a1a1d;
+    --line:rgba(255,255,255,0.1);
+    --ink:#f4f4f5;
+    --ink-dim:#8a8a90;
+    --white:#ffffff;
+    --black:#0a0a0b;
+    --accent:#d6ff3f;
+    --accent-2:#ff5c3c;
+    --accent-3:#6a8bff;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:clip;cursor:none;
+  }
+  @media (pointer:coarse){ body{cursor:auto;} }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  button{font-family:inherit;border:none;background:none;cursor:none;}
+  ::selection{background:#fff;color:#000;}
+
+  /* GRAIN */
+  .grain{
+    position:fixed;inset:-100px;z-index:9998;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grainMove 1s steps(4) infinite;
+  }
+  @keyframes grainMove{0%{transform:translate(0,0)}25%{transform:translate(-2%,2%)}50%{transform:translate(2%,-1%)}75%{transform:translate(-1%,-2%)}100%{transform:translate(0,0)}}
+
+  /* PROGRESS */
+  .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:9999;width:0%;transition:width .05s linear;}
+
+  /* CURSOR */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+  .cursor-dot{width:8px;height:8px;background:var(--accent);transition:opacity .2s,background .3s;}
+  .cursor-ring{width:34px;height:34px;border:1px solid var(--accent);transition:width .3s var(--ease),height .3s var(--ease),opacity .2s,background .3s;}
+  .cursor-ring.big{width:64px;height:64px;background:rgba(214,255,63,0.1);}
+  @media (pointer:coarse){ .cursor-dot,.cursor-ring,.grain{display:none;} }
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 32px;
+    mix-blend-mode:difference;
+  }
+  .logo-mark{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:-.01em;color:#fff;}
+  .nav-links{display:flex;gap:34px;list-style:none;}
+  .nav-links a{color:#fff;font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.06em;position:relative;}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);transition:width .35s var(--ease);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{color:var(--accent);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* MARQUEE */
+  .marquee-wrap{background:var(--accent);color:#0a0a0b;overflow:hidden;padding:20px 0;white-space:nowrap;}
+  .marquee-wrap.dark{background:#0a0a0b;color:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .marquee{display:inline-flex;animation:scrollLeft 26s linear infinite;}
+  .marquee-wrap.dark .marquee{animation:scrollLeft 32s linear infinite reverse;}
+  .marquee span{
+    font-size:clamp(22px,4vw,42px);font-weight:700;letter-spacing:-.02em;text-transform:uppercase;
+    padding:0 28px;display:inline-flex;align-items:center;gap:28px;
+  }
+  .marquee span i{font-style:normal;font-weight:400;opacity:.55;font-size:.5em;}
+  .marquee-wrap.dark span i{color:var(--accent-2);opacity:1;}
+  @keyframes scrollLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+    padding:140px 0 80px;overflow:hidden;
+  }
+  .blob{
+    position:absolute;width:60vw;height:60vw;max-width:800px;max-height:800px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, rgba(214,255,63,0.25), transparent 55%),
+               radial-gradient(circle at 65% 65%, rgba(255,92,60,0.18), transparent 60%);
+    top:-10%;right:-10%;filter:blur(40px);animation:blobMove 16s ease-in-out infinite alternate;
+  }
+  .blob-2{
+    position:absolute;width:38vw;height:38vw;max-width:520px;max-height:520px;border-radius:50%;
+    background:radial-gradient(circle, rgba(106,139,255,0.22), transparent 65%);
+    bottom:-14%;left:-8%;filter:blur(50px);animation:blobMove 20s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes blobMove{0%{transform:translate(0,0) scale(1);}100%{transform:translate(-6%,8%) scale(1.15);}}
+
+  .hero-top{display:flex;justify-content:space-between;align-items:center;padding:0 32px;margin-bottom:auto;}
+  .avail{display:flex;align-items:center;gap:8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);}
+  .avail .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(214,255,63,.2);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+  .hero-loc{font-size:12.5px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.08em;}
+
+  .hero-name{padding:0 24px;line-height:.86;text-align:center;}
+  .hero-name .line{
+    font-size:clamp(64px,15vw,220px);font-weight:800;letter-spacing:-.045em;
+    display:flex;justify-content:center;overflow:hidden;
+  }
+  .hero-name .line:nth-child(2){-webkit-text-stroke:1.5px var(--accent);color:transparent;}
+  .letter{display:inline-block;opacity:0;transform:translateY(110%) rotate(6deg);animation:letterIn .9s var(--ease) forwards;}
+  @keyframes letterIn{to{opacity:1;transform:translateY(0) rotate(0);}}
+
+  .hero-sub-row{display:flex;justify-content:space-between;align-items:flex-end;padding:56px 32px 0;gap:24px;flex-wrap:wrap;}
+  .hero-sub{max-width:420px;font-size:16px;color:var(--ink-dim);line-height:1.65;}
+  .hero-cta{
+    display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;
+    padding:18px 30px;border-radius:980px;font-size:14.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+    transition:background .35s var(--ease), color .35s var(--ease);
+  }
+  .hero-cta:hover{background:var(--accent);color:#0a0a0b;}
+  .hero-cta svg{width:14px;height:14px;transition:transform .4s var(--ease);}
+  .hero-cta:hover svg{transform:rotate(45deg);}
+
+  .reveal{opacity:0;transform:translateY(48px);transition:opacity 1s var(--ease), transform 1s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  section{position:relative;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-dim);
+  }
+  .eyebrow::before{content:'';width:20px;height:2px;background:var(--accent);}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h3{margin-top:18px;font-size:clamp(32px,5vw,58px);font-weight:700;letter-spacing:-.03em;line-height:1.05;}
+  .light .section-head h3, .light .eyebrow, .light .eyebrow::before{color:#0a0a0b;background:none;}
+
+  /* SERVICES */
+  .services{padding:150px 0;}
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);}
+  .svc{padding:36px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .4s;}
+  .svc:hover{background:rgba(255,255,255,0.03);}
+  .svc:nth-child(1) .svc-num{color:var(--accent);}
+  .svc:nth-child(2) .svc-num{color:var(--accent-2);}
+  .svc:nth-child(3) .svc-num{color:var(--accent-3);}
+  .svc:nth-child(4) .svc-num{color:var(--accent);}
+  .svc-num{font-size:13px;color:var(--ink-dim);font-weight:800;}
+  .svc h5{margin-top:26px;font-size:19px;font-weight:700;letter-spacing:-.01em;}
+  .svc p{margin-top:12px;font-size:13.5px;color:var(--ink-dim);line-height:1.6;}
+  @media (max-width:900px){ .svc-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .svc-grid{grid-template-columns:1fr;} }
+
+  /* ABOUT - light flip */
+  .about{background:#f2f2f0;color:#0a0a0b;padding:150px 0;overflow:hidden;}
+  .about-big-num{
+    position:absolute;top:-40px;right:20px;font-size:clamp(120px,22vw,340px);font-weight:800;
+    color:rgba(255,92,60,0.08);letter-spacing:-.05em;line-height:1;user-select:none;z-index:0;
+  }
+  .about-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .about-portrait{border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#e2e2e0;}
+  .about-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:grayscale(1) contrast(1.05);will-change:transform;}
+  .about-copy p.lead{margin-top:22px;font-size:clamp(19px,2vw,25px);line-height:1.55;letter-spacing:-.01em;color:#1c1c1e;}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(10,10,11,0.12);margin-top:40px;border-radius:16px;overflow:hidden;}
+  .stat-box{background:#f2f2f0;padding:22px 16px;}
+  .stat-box b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;}
+  .stat-box:nth-child(1) b{color:#c92f10;}
+  .stat-box:nth-child(2) b{color:#3d5fd6;}
+  .stat-box:nth-child(3) b{color:#0a0a0b;}
+  .stat-box span{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#5a5a5e;}
+  .about-link{margin-top:30px;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;border-bottom:1.5px solid var(--accent-2);padding-bottom:3px;text-transform:uppercase;letter-spacing:.04em;color:#0a0a0b;}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* HORIZONTAL SCROLL WORK */
+  .hscroll{background:var(--bg);}
+  .hscroll-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;}
+  .hscroll-head{padding:0 32px;margin-bottom:44px;}
+  .hscroll-track{display:flex;gap:26px;padding:0 32px 0;will-change:transform;}
+  .hcard{flex:0 0 auto;width:min(80vw,420px);}
+  .hcard-media{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--card-2);position:relative;}
+  .hcard-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);}
+  .hcard:hover .hcard-media img{transform:scale(1.07);}
+  .hcard-idx{position:absolute;top:16px;left:16px;background:var(--accent);color:#0a0a0b;font-size:12px;font-weight:800;padding:6px 12px;border-radius:980px;}
+  .hcard-body{padding-top:18px;}
+  .hcard-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-2);}
+  .hcard-body h4{margin-top:8px;font-size:21px;font-weight:700;letter-spacing:-.01em;}
+  .hcard-body p{margin-top:8px;font-size:13.5px;color:var(--ink-dim);line-height:1.6;max-width:320px;}
+  .hscroll-hint{padding:0 32px;margin-top:36px;font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:10px;}
+  .hscroll-hint svg{width:16px;height:16px;animation:hintMove 1.6s ease-in-out infinite;}
+  @keyframes hintMove{0%,100%{transform:translateX(0);}50%{transform:translateX(8px);}}
+  @media (max-width:760px){
+    .hscroll-sticky{position:static;height:auto;padding:80px 0;}
+    .hscroll-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;}
+    .hcard{scroll-snap-align:start;}
+    .hscroll-hint{display:none;}
+  }
+
+  /* PROCESS */
+  .process{padding:150px 0;}
+  .num-row{
+    display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:24px;
+    padding:32px 28px;border-top:1px solid var(--line);transition:background .4s var(--ease),color .4s var(--ease),padding .4s var(--ease);
+  }
+  .num-row:last-child{border-bottom:1px solid var(--line);}
+  .num-row:nth-child(1):hover{background:var(--accent);color:#0a0a0b;padding-left:40px;}
+  .num-row:nth-child(2):hover{background:var(--accent-2);color:#fff;padding-left:40px;}
+  .num-row:nth-child(3):hover{background:var(--accent-3);color:#fff;padding-left:40px;}
+  .num-row:nth-child(4):hover{background:#fff;color:#0a0a0b;padding-left:40px;}
+  .num-row:hover .num-desc{color:inherit;opacity:.65;}
+  .num-index{font-size:15px;font-weight:700;color:var(--ink-dim);}
+  .num-row:hover .num-index{color:inherit;opacity:.45;}
+  .num-title{font-size:clamp(24px,3vw,38px);font-weight:700;letter-spacing:-.02em;}
+  .num-desc{display:block;margin-top:8px;font-size:14px;font-weight:400;color:var(--ink-dim);max-width:460px;}
+  .num-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:all .4s var(--ease);}
+  .num-row:hover .num-arrow{border-color:currentColor;transform:rotate(45deg);}
+  .num-arrow svg{width:16px;height:16px;}
+  @media (max-width:640px){ .num-row{grid-template-columns:36px 1fr;gap:14px;padding:22px 16px;} .num-row:hover{padding-left:24px;} .num-arrow{display:none;} }
+
+  /* CTA - light flip */
+  .cta{background:#f2f2f0;color:#0a0a0b;padding:160px 0;text-align:center;}
+  .cta h3{font-size:clamp(46px,10vw,140px);font-weight:800;letter-spacing:-.04em;line-height:.95;}
+  .cta p{margin-top:24px;font-size:17px;color:#5a5a5e;}
+  .cta-actions{margin-top:44px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .cta-btn{padding:18px 32px;border-radius:980px;font-size:14.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+  .cta-btn-primary{background:#0a0a0b;color:#fff;transition:background .35s,color .35s;}
+  .cta-btn-primary:hover{background:var(--accent);color:#0a0a0b;}
+  .cta-btn-outline{border:1.5px solid #0a0a0b;color:#0a0a0b;transition:background .35s,color .35s,border-color .35s;}
+  .cta-btn-outline:hover{background:var(--accent-2);border-color:var(--accent-2);color:#fff;}
+
+  /* FOOTER */
+  footer{padding:110px 0 40px;}
+  .footer-big{font-size:clamp(48px,11vw,180px);font-weight:800;letter-spacing:-.04em;line-height:.9;-webkit-text-stroke:1.5px var(--accent);color:transparent;text-align:center;transition:color .5s;}
+  .footer-big:hover{color:var(--accent);}
+  .footer-links{display:flex;justify-content:center;gap:32px;margin-top:48px;flex-wrap:wrap;}
+  .footer-links a{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);transition:color .3s;}
+  .footer-links a:hover{color:var(--accent);}
+  .footer-bottom{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;}
+
+  .magnetic{will-change:transform;transition:transform .25s var(--ease);}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="progress" id="progress"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#top" class="logo-mark hoverable">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-9 4 6 3-5 6 8"/></svg>
+    Yug Madia
+  </a>
+  <ul class="nav-links">
+    <li><a class="hoverable" href="#about">About</a></li>
+    <li><a class="hoverable" href="#services">Services</a></li>
+    <li><a class="hoverable" href="#work">Work</a></li>
+    <li><a class="hoverable" href="#process">Process</a></li>
+  </ul>
+  <a class="nav-cta hoverable" href="#contact">Let's Talk →</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="blob"></div>
+  <div class="blob-2"></div>
+  <div class="hero-top">
+    <div class="avail"><span class="dot"></span> Available for freelance</div>
+    <div class="hero-loc">Ahmedabad, India — 2026</div>
+  </div>
+
+  <h1 class="hero-name" id="heroName" aria-label="Yug Madia">
+    <span class="line" data-text="Yug"></span>
+    <span class="line" data-text="Madia"></span>
+  </h1>
+
+  <div class="hero-sub-row">
+    <p class="hero-sub">Product designer &amp; UI/UX specialist crafting user-centric experiences — turning concepts into visually captivating, meticulously detailed digital products.</p>
+    <a class="hero-cta magnetic hoverable" href="#work">
+      View Work
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="marquee-wrap">
+  <div class="marquee" id="marquee1">
+    <span>Product Design <i>✦</i> UI/UX <i>✦</i> Branding <i>✦</i> Industrial Design <i>✦</i> Available for Freelance <i>✦</i></span>
+    <span>Product Design <i>✦</i> UI/UX <i>✦</i> Branding <i>✦</i> Industrial Design <i>✦</i> Available for Freelance <i>✦</i></span>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services</span>
+      <h3>Collaborating to<br>create honest work.</h3>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc">
+        <div class="svc-num">01</div>
+        <h5>UI / UX Design</h5>
+        <p>Interfaces that are intuitive, efficient and enjoyable to use.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-num">02</div>
+        <h5>Branding &amp; Identity</h5>
+        <p>Distinct marks that represent a brand across every touchpoint.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-num">03</div>
+        <h5>Industrial Design</h5>
+        <p>Exploring form, material and finish to shape how a product feels.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-num">04</div>
+        <h5>Product Strategy</h5>
+        <p>Turning research and vision into clear, buildable direction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about light" id="about">
+  <div class="about-big-num">02</div>
+  <div class="wrap about-grid">
+    <div class="about-portrait reveal" id="aboutImg">
+      <img src="https://mir-s3-cdn-cf.behance.net/2be84035d833943815bf50055e27a879/e56b1311-e5c1-4b1d-aa59-1d8f2e77bffd_rwc_1177x0x10431x1640x12800.png" alt="Yug Madia studio work">
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">About</span>
+      <h3 style="color:#0a0a0b;">An avid product enthusiast, immersed in tech.</h3>
+      <p class="lead">Yug navigates the roles of product designer and creative UI/UX specialist — crafting user-centric experiences and turning concepts into visually captivating, user-friendly interfaces.</p>
+      <div class="stat-grid">
+        <div class="stat-box"><b class="count" data-target="1700">0</b><span>Project Views</span></div>
+        <div class="stat-box"><b class="count" data-target="150">0</b><span>Appreciations</span></div>
+        <div class="stat-box"><b class="count" data-target="2023" data-raw="true">0</b><span>Designing Since</span></div>
+      </div>
+      <a class="about-link hoverable" href="https://www.behance.net/gallery/187880389/Resume-2025" target="_blank" rel="noopener">
+        Download Resume
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="hscroll" id="work">
+  <div class="hscroll-sticky">
+    <div class="hscroll-head reveal">
+      <span class="eyebrow">Selected Work</span>
+      <h3>Scroll to explore.</h3>
+    </div>
+    <div class="hscroll-track" id="hTrack">
+
+      <a class="hcard hoverable" href="https://www.behance.net/gallery/249071989/Engagement-Space-for-Elderly" target="_blank" rel="noopener">
+        <div class="hcard-media"><span class="hcard-idx">01</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/9f4a50249071989.Y3JvcCwyODU2LDIyMzQsMjk2LDA.png" alt="Engagement Space for Elderly" loading="lazy"></div>
+        <div class="hcard-body"><div class="hcard-tag">Product Design</div><h4>Engagement Space for Elderly</h4><p>A space concept designed to foster connection and wellbeing.</p></div>
+      </a>
+
+      <a class="hcard hoverable" href="https://www.behance.net/gallery/223875083/OFFSCRIPT-Streetwear-Branding" target="_blank" rel="noopener">
+        <div class="hcard-media"><span class="hcard-idx">02</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/0de27b223875083.Y3JvcCwzMTkxLDI0OTYsMzIzLDA.png" alt="OFFSCRIPT Streetwear Branding" loading="lazy"></div>
+        <div class="hcard-body"><div class="hcard-tag">Brand Identity</div><h4>OFFSCRIPT — Streetwear</h4><p>A bold identity system built for a streetwear label.</p></div>
+      </a>
+
+      <a class="hcard hoverable" href="https://www.behance.net/gallery/213742583/Revamp-of-FasTag-App" target="_blank" rel="noopener">
+        <div class="hcard-media"><span class="hcard-idx">03</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/27ea8b213742583.Y3JvcCw4NTA5LDY2NTYsODYzLDA.png" alt="Revamp of FasTag App" loading="lazy"></div>
+        <div class="hcard-body"><div class="hcard-tag">UI / UX</div><h4>Revamp of FasTag App</h4><p>A ground-up UX rethink simplifying flows for everyday use.</p></div>
+      </a>
+
+      <a class="hcard hoverable" href="https://www.behance.net/gallery/198059449/Color-Material-Finish" target="_blank" rel="noopener">
+        <div class="hcard-media"><span class="hcard-idx">04</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/5284b1198059449.Y3JvcCwxMjgyLDEwMDMsNjAsMA.png" alt="Color, Material and Finish" loading="lazy"></div>
+        <div class="hcard-body"><div class="hcard-tag">Industrial Design</div><h4>Color, Material &amp; Finish</h4><p>How material and finish shape a product's feel.</p></div>
+      </a>
+
+      <a class="hcard hoverable" href="https://www.behance.net/gallery/236168419/Portfolio-2025" target="_blank" rel="noopener">
+        <div class="hcard-media"><span class="hcard-idx">05</span><img src="https://mir-s3-cdn-cf.behance.net/projects/404/b3f2a8236168419.Y3JvcCwxMTYzLDkxMCwxMTgsMA.png" alt="Portfolio 2025" loading="lazy"></div>
+        <div class="hcard-body"><div class="hcard-tag">Case Study</div><h4>Portfolio 2025</h4><p>A curated look at a year of design work.</p></div>
+      </a>
+
+    </div>
+    <div class="hscroll-hint">
+      Keep scrolling
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap dark">
+  <div class="marquee">
+    <span>Ahmedabad <i>✦</i> India <i>✦</i> Product Designer <i>✦</i> Open to Work <i>✦</i></span>
+    <span>Ahmedabad <i>✦</i> India <i>✦</i> Product Designer <i>✦</i> Open to Work <i>✦</i></span>
+  </div>
+</div>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How I Work</span>
+      <h3>A simple, honest process.</h3>
+    </div>
+    <div class="reveal">
+      <div class="num-row hoverable">
+        <div class="num-index">01</div>
+        <div><div class="num-title">Discover<span class="num-desc">Understand the problem, the users, and the business goals.</span></div></div>
+        <div class="num-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+      </div>
+      <div class="num-row hoverable">
+        <div class="num-index">02</div>
+        <div><div class="num-title">Design<span class="num-desc">Explore concepts, wireframes, and a clear visual direction.</span></div></div>
+        <div class="num-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+      </div>
+      <div class="num-row hoverable">
+        <div class="num-index">03</div>
+        <div><div class="num-title">Prototype<span class="num-desc">Build interactive, testable prototypes that feel real.</span></div></div>
+        <div class="num-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+      </div>
+      <div class="num-row hoverable">
+        <div class="num-index">04</div>
+        <div><div class="num-title">Deliver<span class="num-desc">Ship polished, developer-ready designs, on time.</span></div></div>
+        <div class="num-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap reveal">
+    <span class="eyebrow" style="color:#0a0a0b;">Get In Touch</span>
+    <h3>Let's<br>Talk.</h3>
+    <p>Available for freelance work — based in Ahmedabad, India.</p>
+    <div class="cta-actions">
+      <a class="cta-btn cta-btn-primary magnetic hoverable" href="https://www.linkedin.com/in/yug-madia-37ab96276" target="_blank" rel="noopener">Message on LinkedIn</a>
+      <a class="cta-btn cta-btn-outline magnetic hoverable" href="https://www.behance.net/y3designs_" target="_blank" rel="noopener">View Behance ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-big">YUG MADIA</div>
+    <div class="footer-links">
+      <a class="hoverable" href="https://www.linkedin.com/in/yug-madia-37ab96276" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="hoverable" href="https://www.behance.net/y3designs_" target="_blank" rel="noopener">Behance</a>
+      <a class="hoverable" href="http://instagram.com/unwrap_skills" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Yug Madia</span>
+      <span>Ahmedabad, India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---- custom cursor ---- */
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  window.addEventListener('mousemove', e=>{
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+  });
+  function ringLoop(){
+    rx += (mx-rx)*0.18; ry += (my-ry)*0.18;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(ringLoop);
+  }
+  ringLoop();
+  document.querySelectorAll('.hoverable').forEach(el=>{
+    el.addEventListener('mouseenter', ()=>ring.classList.add('big'));
+    el.addEventListener('mouseleave', ()=>ring.classList.remove('big'));
+  });
+
+  /* ---- progress bar ---- */
+  const progress = document.getElementById('progress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const pct = (h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+    progress.style.width = pct+'%';
+  }
+
+  /* ---- hero letters ---- */
+  document.querySelectorAll('.hero-name .line').forEach((line,li)=>{
+    const text = line.dataset.text;
+    let delay = li*8;
+    [...text].forEach((ch,i)=>{
+      const s = document.createElement('span');
+      s.className='letter';
+      s.textContent = ch;
+      s.style.animationDelay = (0.1 + (li*0.3) + i*0.045)+'s';
+      line.appendChild(s);
+      delay++;
+    });
+  });
+
+  /* ---- magnetic buttons ---- */
+  document.querySelectorAll('.magnetic').forEach(el=>{
+    el.addEventListener('mousemove', e=>{
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width/2;
+      const y = e.clientY - r.top - r.height/2;
+      el.style.transform = `translate(${x*0.3}px, ${y*0.4}px)`;
+    });
+    el.addEventListener('mouseleave', ()=>{ el.style.transform=''; });
+  });
+
+  /* ---- reveal on scroll ---- */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.12, rootMargin:'0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ---- count up ---- */
+  const counters = document.querySelectorAll('.count');
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el = e.target;
+        const target = parseInt(el.dataset.target,10);
+        const raw = el.dataset.raw === 'true';
+        const dur = 1400; const start = performance.now();
+        function step(now){
+          const p = Math.min((now-start)/dur,1);
+          const eased = 1-Math.pow(1-p,3);
+          const val = Math.floor(eased*target);
+          el.textContent = raw ? val : (val>=1000 ? (val/1000).toFixed(1)+'K+' : val+'+');
+          if(p<1) requestAnimationFrame(step); else el.textContent = raw ? target : (target>=1000 ? (target/1000).toFixed(1)+'K+' : target+'+');
+        }
+        requestAnimationFrame(step);
+        cio.unobserve(el);
+      }
+    });
+  }, {threshold:0.4});
+  counters.forEach(c=>cio.observe(c));
+
+  /* ---- smooth anchor ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const target = document.querySelector(a.getAttribute('href'));
+      if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  /* ---- horizontal pinned scroll ---- */
+  const hscroll = document.getElementById('work');
+  const hTrack = document.getElementById('hTrack');
+  function setHscrollHeight(){
+    if(window.innerWidth<=760){ hscroll.style.height='auto'; return; }
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const trackWidth = hTrack.scrollWidth;
+    const distance = Math.max(trackWidth - vw + 64, 0);
+    hscroll.style.height = (distance + vh) + 'px';
+  }
+  function onHscroll(){
+    if(window.innerWidth<=760){ hTrack.style.transform='none'; return; }
+    const rect = hscroll.getBoundingClientRect();
+    const total = hscroll.offsetHeight - window.innerHeight;
+    const progress = total>0 ? Math.min(Math.max(-rect.top/total,0),1) : 0;
+    const maxX = Math.max(hTrack.scrollWidth - window.innerWidth + 64, 0);
+    hTrack.style.transform = `translateX(-${progress*maxX}px)`;
+  }
+
+  /* ---- about parallax ---- */
+  const aboutImg = document.getElementById('aboutImg');
+  function onParallax(){
+    const r = aboutImg.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = (vh - r.top) / (vh + r.height);
+    const y = Math.max(Math.min((p-0.5)*40,20),-20);
+    aboutImg.querySelector('img').style.transform = `translateY(${y}px) scale(1.08)`;
+  }
+
+  function loop(){
+    updateProgress();
+    onHscroll();
+    onParallax();
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize', setHscrollHeight);
+  setHscrollHeight();
+  requestAnimationFrame(loop);
+</script>
+
+</body>
+</html>
